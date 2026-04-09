@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ejercicios de Español: Producción de Diálogos</title>
+    <!-- Importamos Tailwind CSS para el diseño -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        .correct { border-color: #10b981; background-color: #ecfdf5; }
+        .incorrect { border-color: #ef4444; background-color: #fef2f2; }
+        .feedback-msg { font-size: 0.875rem; margin-top: 0.25rem; }
+        .tab-active { border-bottom: 3px solid #2563eb; color: #2563eb; font-weight: bold; }
+        input:focus { ring: 2px; ring-color: #3b82f6; outline: none; }
+    </style>
+</head>
+<body class="bg-slate-100 min-h-screen p-4 md:p-8 font-sans text-slate-900">
+    <div class="max-w-4xl mx-auto bg-white rounded-2xl shadow-xl overflow-hidden">
+        
+        <!-- Encabezado con título e instrucciones -->
+        <header class="bg-gradient-to-r from-blue-600 to-indigo-700 p-8 text-white text-center">
+            <h1 class="text-3xl font-extrabold tracking-tight">Práctica de Producción Escrita</h1>
+            <p class="mt-2 text-blue-100 italic">Escribe tus propias respuestas basándote en los modelos.</p>
+        </header>
+
+        <!-- Navegación de Pestañas -->
+        <nav class="flex border-b border-slate-200 bg-slate-50">
+            <button onclick="switchTab('tab1')" id="btn-tab1" class="flex-1 py-4 text-slate-600 hover:bg-slate-200 transition-all tab-active">
+                1. Días de la Semana
+            </button>
+            <button onclick="switchTab('tab2')" id="btn-tab2" class="flex-1 py-4 text-slate-600 hover:bg-slate-200 transition-all">
+                2. Sujetos y Verbos (Yo/Él)
+            </button>
+        </nav>
+
+        <main class="p-6 md:p-10">
+            
+            <!-- SECCIÓN 1: DÍAS DE LA SEMANA -->
+            <section id="tab1-content" class="space-y-8">
+                <div class="bg-blue-50 border-l-4 border-blue-500 p-5 rounded-r-lg">
+                    <h2 class="font-bold text-blue-800 text-lg mb-2">Modelo de Diálogo:</h2>
+                    <p class="text-blue-700 font-medium">opiskella espanjaa maanantaina?</p>
+                    <div class="mt-3 space-y-1 text-sm bg-white/50 p-3 rounded border border-blue-100">
+                        <p><strong>Pregunta:</strong> ¿Estudias español el lunes?</p>
+                        <p><strong>Respuesta:</strong> No, estudio español el martes. <span class="text-slate-500 italic">(Día siguiente)</span></p>
+                    </div>
+                </div>
+
+                <div id="exercise-container-1" class="space-y-8">
+                    <!-- Los ejercicios se inyectan mediante JavaScript -->
+                </div>
+            </section>
+
+            <!-- SECCIÓN 2: COMPARACIÓN DE SUJETOS -->
+            <section id="tab2-content" class="hidden space-y-8">
+                <div class="bg-indigo-50 border-l-4 border-indigo-500 p-5 rounded-r-lg">
+                    <h2 class="font-bold text-indigo-800 text-lg mb-2">Modelo de Estructura:</h2>
+                    <p class="text-indigo-700 font-medium">¿Coméis bocadillos de jamón?</p>
+                    <div class="mt-3 text-sm bg-white/50 p-3 rounded border border-indigo-100">
+                        <p><strong>Respuesta:</strong> Yo como bocadillos de jamón, pero mi amigo come bocadillos de queso.</p>
+                    </div>
+                </div>
+
+                <div id="exercise-container-2" class="space-y-8">
+                    <!-- Los ejercicios se inyectan mediante JavaScript -->
+                </div>
+            </section>
+
+            <!-- Botón de comprobación global -->
+            <div class="mt-12 sticky bottom-4 bg-white/80 backdrop-blur-sm py-4 border-t border-slate-100 text-center">
+                <button onclick="checkAll()" class="bg-blue-600 hover:bg-blue-800 text-white font-bold py-4 px-10 rounded-full transition-all shadow-lg transform hover:scale-105 active:scale-95">
+                    Comprobar mis respuestas
+                </button>
+                <p class="mt-2 text-xs text-slate-400">Recuerda usar minúsculas y tildes correctamente.</p>
+            </div>
+        </main>
+    </div>
+
+    <script>
+        let currentTab = 'tab1';
+
+        // Configuración del Ejercicio 1 (Días)
+        const exercises1 = [
+            { id: 1, prompt: "opiskella saksaa keskiviikkona?", verb: "estudias", day: "miércoles", next: "jueves" },
+            { id: 2, prompt: "puhua äitisi kanssa perjantaina?", verb: "hablas", day: "viernes", next: "sábado" },
+            { id: 3, prompt: "matkustaa Madridiin sunnuntaina?", verb: "viajas", day: "domingo", next: "lunes" },
+            { id: 4, prompt: "tehdä varaus tiistaina?", verb: "haces", day: "martes", next: "miércoles" },
+            { id: 5, prompt: "syödä ravintolassa torstaina?", verb: "comes", day: "jueves", next: "viernes" }
+        ];
+
+        // Configuración del Ejercicio 2 (Sujetos)
+        const exercises2 = [
+            { id: 1, q: "¿Habláis alemán?", yoVerb: "hablo", amigoVerb: "habla" },
+            { id: 2, q: "¿Estudiáis sueco?", yoVerb: "estudio", amigoVerb: "estudia" },
+            { id: 3, q: "¿Vivís en España?", yoVerb: "vivo", amigoVerb: "vive" },
+            { id: 4, q: "¿Tenéis hermanas?", yoVerb: "tengo", amigoVerb: "tiene" },
+            { id: 5, q: "¿Bebéis agua?", yoVerb: "bebo", amigoVerb: "bebe" },
+            { id: 6, q: "¿Hacéis muchos viajes?", yoVerb: "hago", amigoVerb: "hace" }
+        ];
+
+        function switchTab(tabId) {
+            currentTab = tabId;
+            document.getElementById('tab1-content').classList.toggle('hidden', tabId !== 'tab1');
+            document.getElementById('tab2-content').classList.toggle('hidden', tabId !== 'tab2');
+            document.getElementById('btn-tab1').classList.toggle('tab-active', tabId === 'tab1');
+            document.getElementById('btn-tab2').classList.toggle('tab-active', tabId === 'tab2');
+        }
+
+        function init() {
+            // Renderizar Ejercicio 1
+            const container1 = document.getElementById('exercise-container-1');
+            exercises1.forEach(ex => {
+                const div = document.createElement('div');
+                div.className = "bg-slate-50 p-4 rounded-xl border border-slate-200";
+                div.innerHTML = `
+                    <div class="flex items-center mb-4">
+                        <span class="bg-blue-600 text-white font-bold rounded-lg w-8 h-8 flex items-center justify-center mr-3 shadow-sm">${ex.id}</span>
+                        <h3 class="text-lg font-semibold text-slate-700">${ex.prompt}</h3>
+                    </div>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div class="space-y-1">
+                            <label class="text-xs font-bold text-slate-400 uppercase">Tu Pregunta:</label>
+                            <input type="text" id="q1-${ex.id}" placeholder="¿Estudias...?" class="w-full p-3 border-2 rounded-lg transition-all">
+                            <div id="f-q1-${ex.id}" class="feedback-msg"></div>
+                        </div>
+                        <div class="space-y-1">
+                            <label class="text-xs font-bold text-slate-400 uppercase">Tu Respuesta:</label>
+                            <input type="text" id="a1-${ex.id}" placeholder="No, ..." class="w-full p-3 border-2 rounded-lg transition-all">
+                            <div id="f-a1-${ex.id}" class="feedback-msg"></div>
+                        </div>
+                    </div>
+                `;
+                container1.appendChild(div);
+            });
+
+            // Renderizar Ejercicio 2
+            const container2 = document.getElementById('exercise-container-2');
+            exercises2.forEach(ex => {
+                const div = document.createElement('div');
+                div.className = "bg-slate-50 p-4 rounded-xl border border-slate-200";
+                div.innerHTML = `
+                    <div class="flex items-center mb-4">
+                        <span class="bg-indigo-600 text-white font-bold rounded-lg w-8 h-8 flex items-center justify-center mr-3 shadow-sm">${ex.id}</span>
+                        <h3 class="text-lg font-semibold text-slate-700">${ex.q}</h3>
+                    </div>
+                    <div class="space-y-1">
+                        <label class="text-xs font-bold text-slate-400 uppercase">Escribe tu frase completa:</label>
+                        <input type="text" id="a2-${ex.id}" placeholder="Yo..., pero mi amigo..." class="w-full p-3 border-2 rounded-lg transition-all">
+                        <div id="f-a2-${ex.id}" class="feedback-msg"></div>
+                    </div>
+                `;
+                container2.appendChild(div);
+            });
+        }
+
+        function checkAll() {
+            if (currentTab === 'tab1') {
+                exercises1.forEach(ex => {
+                    const qInput = document.getElementById(`q1-${ex.id}`);
+                    const aInput = document.getElementById(`a1-${ex.id}`);
+                    const qF = document.getElementById(`f-q1-${ex.id}`);
+                    const aF = document.getElementById(`f-a1-${ex.id}`);
+                    
+                    const qVal = qInput.value.toLowerCase();
+                    const aVal = aInput.value.toLowerCase();
+
+                    // Validación pregunta: debe incluir el verbo conjugado y el día
+                    if (qVal.includes(ex.verb) && qVal.includes(ex.day)) {
+                        qInput.className = "w-full p-3 border-2 rounded-lg transition-all correct";
+                        qF.innerHTML = "✓ Muy bien"; qF.className = "feedback-msg text-green-600 font-medium";
+                    } else {
+                        qInput.className = "w-full p-3 border-2 rounded-lg transition-all incorrect";
+                        qF.innerHTML = `Pista: recuerda usar "${ex.verb}" y "el ${ex.day}"`; qF.className = "feedback-msg text-red-500";
+                    }
+
+                    // Validación respuesta: debe negar y usar el día siguiente
+                    if (aVal.includes("no") && aVal.includes(ex.next)) {
+                        aInput.className = "w-full p-3 border-2 rounded-lg transition-all correct";
+                        aF.innerHTML = "✓ Correcto"; aF.className = "feedback-msg text-green-600 font-medium";
+                    } else {
+                        aInput.className = "w-full p-3 border-2 rounded-lg transition-all incorrect";
+                        aF.innerHTML = `Pista: niega primero y usa "el ${ex.next}"`; aF.className = "feedback-msg text-red-500";
+                    }
+                });
+            } else {
+                exercises2.forEach(ex => {
+                    const aInput = document.getElementById(`a2-${ex.id}`);
+                    const aF = document.getElementById(`f-a2-${ex.id}`);
+                    const val = aInput.value.toLowerCase();
+
+                    const hasYo = val.includes("yo") && val.includes(ex.yoVerb);
+                    const hasPero = val.includes("pero");
+                    const hasAmigo = (val.includes("amigo") || val.includes("amiga")) && val.includes(ex.amigoVerb);
+
+                    if (hasYo && hasPero && hasAmigo) {
+                        aInput.className = "w-full p-3 border-2 rounded-lg transition-all correct";
+                        aF.innerHTML = "✓ ¡Estructura perfecta!"; aF.className = "feedback-msg text-green-600 font-medium";
+                    } else {
+                        aInput.className = "w-full p-3 border-2 rounded-lg transition-all incorrect";
+                        let msg = "Falta: ";
+                        if (!hasYo) msg += `"Yo ${ex.yoVerb}", `;
+                        if (!hasPero) msg += `"pero", `;
+                        if (!hasAmigo) msg += `"mi amigo ${ex.amigoVerb}"`;
+                        aF.innerHTML = msg; aF.className = "feedback-msg text-red-500";
+                    }
+                });
+            }
+        }
+
+        window.onload = init;
+    </script>
+</body>
+</html>
